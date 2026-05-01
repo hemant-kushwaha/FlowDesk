@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>FlowDesk</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    body {
+      background: linear-gradient(to bottom right, #f8fafc, #e2e8f0);
+    }
+  </style>
+</head>
+
+<body class="min-h-screen flex text-gray-800">
+
+  <!-- AUTH -->
+  <div id="auth-screen" class="hidden w-full flex items-center justify-center">
+    <div class="bg-white shadow-xl rounded-2xl flex overflow-hidden w-[850px]">
+
+      <!-- LEFT -->
+      <div class="w-1/2 bg-teal-500 text-white p-10 flex flex-col justify-center">
+        <h1 class="text-3xl font-bold mb-4">FlowDesk</h1>
+        <p class="text-sm opacity-80">Simple team & task management.</p>
+      </div>
+
+      <!-- RIGHT -->
+      <div class="w-1/2 p-8">
+
+        <div class="flex mb-6">
+          <button id="tab-login" class="flex-1 py-2 border-b-2 border-teal-500 font-semibold">Login</button>
+          <button id="tab-signup" class="flex-1 py-2 border-b-2 border-transparent text-gray-400">Signup</button>
+        </div>
+
+        <form id="login-form" class="space-y-3">
+          <input name="email" type="email" placeholder="Email" class="w-full p-2 border rounded"/>
+          <input name="password" type="password" placeholder="Password" class="w-full p-2 border rounded"/>
+          <button class="w-full bg-teal-500 text-white py-2 rounded">Login</button>
+        </form>
+
+        <form id="signup-form" class="space-y-3 hidden">
+          <input name="name" placeholder="Name" class="w-full p-2 border rounded"/>
+          <input name="email" type="email" placeholder="Email" class="w-full p-2 border rounded"/>
+          <input name="password" type="password" placeholder="Password" class="w-full p-2 border rounded"/>
+          <button class="w-full bg-teal-600 text-white py-2 rounded">Signup</button>
+        </form>
+
+        <p id="auth-error" class="text-red-500 text-sm mt-2"></p>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- APP -->
+  <div id="app-screen" class="hidden flex w-full">
+
+    <!-- SIDEBAR -->
+    <aside class="w-64 bg-white shadow-md p-6 flex flex-col justify-between">
+      <div>
+        <h1 class="text-xl font-bold mb-6 text-teal-600">📋 FlowDesk</h1>
+
+        <button data-view="dashboard" class="nav-btn block mb-3 w-full text-left">🏠 Dashboard</button>
+        <button data-view="projects" class="nav-btn block w-full text-left">📁 Projects</button>
+      </div>
+
+      <div>
+        <p id="user-name" class="text-sm text-gray-500 mb-3"></p>
+        <button id="logout-btn" class="text-red-500">Logout</button>
+      </div>
+    </aside>
+
+    <!-- MAIN -->
+    <main class="flex-1 p-8">
+      <div id="main-content"></div>
+    </main>
+
+  </div>
+
+  <div id="modal-root"></div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
